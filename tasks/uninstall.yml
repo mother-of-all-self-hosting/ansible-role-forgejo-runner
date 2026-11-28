@@ -41,6 +41,7 @@
               {{ forgejo_runner_container_network }}
           register: forgejo_runner_network_deletion_result
           changed_when: forgejo_runner_container_network in forgejo_runner_network_deletion_result.stdout
+          failed_when: forgejo_runner_network_deletion_result.rc != 0 and 'not found' not in forgejo_runner_network_deletion_result.stderr
 
     - name: Ensure Forgejo Runner path does not exist
       ansible.builtin.file:

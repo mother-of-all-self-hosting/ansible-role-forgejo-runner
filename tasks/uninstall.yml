@@ -31,7 +31,7 @@
           community.docker.docker_network:
             name: "{{ forgejo_runner_container_network }}"
             state: absent
-          register: forgejo_runner_network_deletion_result
+          register: forgejo_runner_network_deletion_result_ansible_module
 
         - name: Ensure Forgejo Runner container network does not exist via ansible.builtin.command
           when: devture_systemd_docker_base_container_network_creation_method == 'command'
@@ -39,9 +39,9 @@
             cmd: >-
               {{ devture_systemd_docker_base_host_command_docker }} network rm
               {{ forgejo_runner_container_network }}
-          register: forgejo_runner_network_deletion_result
-          changed_when: forgejo_runner_container_network in forgejo_runner_network_deletion_result.stdout
-          failed_when: forgejo_runner_network_deletion_result.rc != 0 and 'not found' not in forgejo_runner_network_deletion_result.stderr
+          register: forgejo_runner_network_deletion_result_command
+          changed_when: forgejo_runner_container_network in forgejo_runner_network_deletion_result_command.stdout
+          failed_when: forgejo_runner_network_deletion_result_command.rc != 0 and 'not found' not in forgejo_runner_network_deletion_result_command.stderr
 
     - name: Ensure Forgejo Runner path does not exist
       ansible.builtin.file:

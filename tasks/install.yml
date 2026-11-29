@@ -172,5 +172,7 @@
         or forgejo_runner_tokens_path_removal_result.changed | default(false)
         or forgejo_runner_container_image_pull_result_ansible_module.changed | default(false)
         or forgejo_runner_container_image_pull_result_command.changed | default(false)
+        or forgejo_runner_network_creation_result_ansible_module.changed | default(false)
+        or forgejo_runner_network_creation_result_command.changed | default(false)
         or forgejo_runner_systemd_service_result.changed | default(false)
       }}

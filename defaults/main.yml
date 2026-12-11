@@ -19,6 +19,8 @@ forgejo_runner_config_path: "{{ forgejo_runner_base_path }}/config"
 # renovate: datasource=docker depName=code.forgejo.org/forgejo/runner versioning=semver
 forgejo_runner_version: 13.2.2
 
+forgejo_runner_architecture: amd64
+
 # The image always runs with UID/GID 1000, which causes a permission
 # issue when trying to access the Docker socket.  For this reason,
 # it's necessary to force the image to run as root.

@@ -28,6 +28,13 @@
     - forgejo_runner_docker_endpoint
     - forgejo_runner_capacity
 
+- name: Fail if Forgejo Runner architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ forgejo_runner_architecture }}`) which is not currently supported.
+      This Forgejo Runner role also does not support self-building yet, so it's not possible to make use of it.
+  when: "forgejo_runner_architecture not in ['amd64', 'arm64']"
+
 - name: Fail if required Forgejo Runner registration settings not defined
   ansible.builtin.fail:
     msg: >-

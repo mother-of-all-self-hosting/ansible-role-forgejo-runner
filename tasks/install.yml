@@ -161,6 +161,9 @@
     mode: "0644"
   register: forgejo_runner_systemd_service_result
 
+- name: Determine whether Forgejo Runner container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether Forgejo Runner needs a restart
   ansible.builtin.set_fact:
     forgejo_runner_restart_necessary: >-
@@ -175,4 +178,5 @@
         or forgejo_runner_network_creation_result_ansible_module.changed | default(false)
         or forgejo_runner_network_creation_result_command.changed | default(false)
         or forgejo_runner_systemd_service_result.changed | default(false)
+        or forgejo_runner_container_stale | bool
       }}

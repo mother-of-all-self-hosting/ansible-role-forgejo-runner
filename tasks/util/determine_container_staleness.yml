@@ -59,6 +59,7 @@
       loop:
         - "{{ forgejo_runner_base_path }}/env"
         - "{{ forgejo_runner_config_path }}/config.yaml"
+        - "{{ forgejo_runner_config_path }}/tokens"
         - "{{ devture_systemd_docker_base_systemd_path }}/{{ forgejo_runner_identifier }}.service"
 
 - name: Determine whether Forgejo Runner container is stale
